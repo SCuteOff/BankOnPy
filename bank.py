@@ -20,6 +20,24 @@ class BankAccount:
     def add_operation(self, type, amount):
         opr = History(type, amount, self.balance)
         self.history.append(opr)
+    
+    def viewBalance(self):
+        print("Nel conto ci sono", self.balance, "€")
+
+    def deposit(self):
+        amount = int(input("Quanto vuoi depositare? "))
+
+        self.balance += amount
+        self.add_operation("+", amount)
+
+    def withdraw(self):
+        amount = int(input("Quanto vuoi prelevare? "))
+
+        if(amount > self.balance):
+            print("Non hai abbastanza soldi sul conto")
+        else:    
+            self.balance -= amount
+            self.add_operation("-", amount)
 
     def __str__(self):
         return f"{self.name}, {self.surname}, {self.balance}, History: {[str(h) for h in self.history]}"
@@ -33,25 +51,6 @@ def menu() -> int:
     print("\t\t*******************************")
     return int(input("Cosa vuoi fare? "))
 
-def viewBalance(conto):
-    print("Nel conto ci sono", conto.balance, "€")
-
-def deposit(conto):
-    amount = int(input("Quanto vuoi depositare? "))
-
-    conto.balance += amount
-    conto.add_operation("+", amount)
-
-def withdraw(conto):
-    amount = int(input("Quanto vuoi prelevare? "))
-
-    if(amount > conto.balance):
-        print("Non hai abbastanza soldi sul conto")
-    else:    
-        conto.balance -= amount
-        conto.add_operation("-", amount)
-        
-
 
 conto = BankAccount("Salvatore", "Petrolo", 1000)
 print(conto)
@@ -61,12 +60,12 @@ while(1):
         case 1:
             print(conto)
         case 2:
-            viewBalance(conto)
+            conto.viewBalance()
         case 3:
-            deposit(conto)
-            viewBalance(conto)
+            conto.deposit()
+            conto.viewBalance()
         case 4:
-            withdraw(conto)
-            viewBalance(conto)
+            conto.withdraw()
+            conto.viewBalance()
         case _: #Default
             break
