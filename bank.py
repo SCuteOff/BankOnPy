@@ -16,7 +16,6 @@ class History:
             "timestamp": self.timestamp,
         }
 
-    @staticmethod
     def from_dict(data): # trasform dict to History object
         return History(data["type"], data["amount"], data["balance"], data.get("timestamp"))
 
@@ -89,33 +88,16 @@ class BankAccount:
         return f"{self.name}, {self.surname}, {self.balance}, History: {[str(h) for h in self.history[-2:]]}" # print only last 2 operation
 
 def menu() -> int:
-    print("\t\t*******************************")
-    print("\t\t* 1. Visualizza tutte le info *")
-    print("\t\t* 2. Visualizza bilancio      *")
-    print("\t\t* 3. Deposito                 *")
-    print("\t\t* 4. Prelievo                 *")
-    print("\t\t*******************************")
-    try:
-        return int(input("Cosa vuoi fare? "))
-    except ValueError:
-            print("Errore: Non hai inserito un numero valido")
+    while(True):
+        print("\t\t*******************************")
+        print("\t\t* 1. Visualizza tutte le info *")
+        print("\t\t* 2. Visualizza bilancio      *")
+        print("\t\t* 3. Deposito                 *")
+        print("\t\t* 4. Prelievo                 *")
+        print("\t\t* 0. Esci                     *")    
+        print("\t\t*******************************")
+        try:
+            return int(input("Cosa vuoi fare? "))
+        except ValueError:
+                print("Errore: Non hai inserito un numero valido")
 
-
-conto = BankAccount.load_state("account.json", "Salvatore", "Petrolo", 1000)
-
-print(conto)
-
-while(1):
-    match menu():
-        case 1:
-            print(conto)
-        case 2:
-            conto.viewBalance()
-        case 3:
-            conto.deposit()
-            conto.viewBalance()
-        case 4:
-            conto.withdraw()
-            conto.viewBalance()
-        case _: #Default
-            break
